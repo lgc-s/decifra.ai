@@ -196,6 +196,38 @@ Nos menus: setas para navegar, Z/Enter confirma, X/Esc volta. O jogo também ace
 
 ---
 
+## Novidades da Unidade 2 (PIF): modo terminal
+
+O jogo agora tem uma versão que roda inteira no terminal, sem janela e sem arquivos.
+
+### Como compilar e executar
+Na pasta `codigoC/revia` (terminal MSYS2 UCRT64, Linux ou macOS), com GCC e Make instalados:
+
+    make terminal
+
+Ou direto com o GCC (não precisa da Raylib):
+
+    gcc -std=c11 -Wall -Wextra -Isrc terminal/revia_terminal.c src/core/config.c src/narrative/missions.c src/narrative/decisions.c src/education/quiz.c src/systems/progression.c -lm -o revia_terminal
+    ./revia_terminal
+
+### Missões jogáveis do início ao fim
+1. Jornada completa: 4 atos, 7 chamados, 4 avaliações, mini-jogo de viés e um de 4 finais.
+2. Rotina de chamados: o jogador escolhe um chamado de cidadão e decide.
+3. Avaliação conceitual: 5 perguntas, com +2 por acerto e −3 por erro, sem reinício.
+
+Os dados das missões (chamados, perguntas, alternativas, respostas e pontuação) ficam em tabelas
+de structs em `src/narrative/missions.c` e `src/education/quiz.c`.
+
+### O que foi usado (Capítulos 4, 5, 7 e 8)
+- `if/else`, `switch-case` (menu principal e fluxo de estados) e operador ternário.
+- Funções com protótipos antes da `main()`, uma responsabilidade por função e uma recursiva (`somarImpactoDecisoes`).
+- Vetores, uma matriz (`resultado[bairro][antes/depois]`) e strings com `strlen`, `strcmp`, `strncpy`, `strcspn`.
+- `struct` com `typedef` (`Jogador`, `Bairro`, `Call`, `QuizQuestion`) e `enum` (`EstadoJogo`, `OpcaoMenu`, `RespostaSimNao`).
+- Validação de toda entrada: texto no lugar de número, valor fora da faixa, linha longa demais e teclado fechado não travam o jogo.
+
+### Ponteiros (opcional)
+Usados em `terminal/revia_terminal.c`: passagem por referência (`Jogador *`, `const Progress *`) em quase todas as funções, e `char *` nas funções de leitura e de nome.
+
 ## Diagramas de Atividades
 
 📊 [Ver diagramas de atividades de cada história de usuário](./diagrama-atividades.pdf)
