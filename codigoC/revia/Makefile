@@ -5,6 +5,7 @@
 #   make test     roda os testes de lógica (não precisa da Raylib)
 #   make levels   regenera os mapas a partir de tools/gen_levels.py
 #   make smoke    executa o jogo "headless" com entradas aleatórias (sem Raylib; usa sanitizers)
+#   make terminal compila e executa o MODO TERMINAL (sem Raylib; Unidade 2 de PIF)
 #   make clean
 #
 # A Raylib é encontrada via pkg-config quando possível. Caso contrário, defina
@@ -49,7 +50,7 @@ else
   LDLIBS := -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 endif
 
-.PHONY: all run test levels smoke clean
+.PHONY: all run test levels smoke terminal clean
 
 all: $(TARGET)
 
@@ -84,6 +85,17 @@ smoke: $(BUILD)/smoke
 	@mkdir -p $(BUILD)/smoke_run && cd $(BUILD)/smoke_run && rm -f revia_save.dat && \
 	  ln -sfn ../../levels levels && STUB_MODE=run STUB_FRAMES=6000 ../smoke && \
 	  for s in 1 2 3 4 5; do rm -f revia_save.dat; STUB_SEED=$$s STUB_FRAMES=20000 ../smoke || exit 1; done
+
+# ---- modo terminal (Unidade 2 de PIF): jogo em texto, não precisa da Raylib ----
+TERM_SRC := terminal/revia_terminal.c src/core/config.c src/narrative/missions.c \
+            src/narrative/decisions.c src/education/quiz.c src/systems/progression.c
+
+$(BUILD)/revia_terminal: $(TERM_SRC)
+	@mkdir -p $(BUILD)
+	$(CC) -std=c11 -O2 -Wall -Wextra -Wpedantic -Isrc $(TERM_SRC) -lm -o $@
+
+terminal: $(BUILD)/revia_terminal
+	./$(BUILD)/revia_terminal
 
 clean:
 	rm -rf $(BUILD)
