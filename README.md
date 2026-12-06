@@ -1,4 +1,4 @@
-=# Rev.IA — Decifra.IA
+# Rev.IA — Decifra.IA
 
 > Um jogo de plataforma 2D sobre alfabetização em Inteligência Artificial. **Versão 3.0**
 
@@ -62,6 +62,12 @@ Seu cargo, **Decifrador(a)**, existe para auditar as decisões da NÓVA e educar
 | 15/16  | Versão Final                 | João e Antonio      |   PIF    |
 | 15/16  | Documentação                 | Davi B e Kauã       |   FDS    |
 | 15/16  | Fechamento                   | Carlos e Luis       |   FP2    |
+| 17/18  | ENTREGA FINAL                | João e Carlos       |   PIF    |
+| 17/18  | ENTREGA FINAL                | Davi P e Kauã       |   IHC    |
+| 17/18  | ENTREGA FINAL                | João e Antônio      |   FP2    |
+| 17/18  | ENTREGA FINAL                | Nalbert e Davi B    |   GP     |
+| 17/18  | ENTREGA FINAL                | Luis e Joao         |   FDS    |
+| 17/18  | ENTREGA FINAL                | Todos               |   LMC    |
 
 ### Commits dos pares
 
@@ -254,9 +260,10 @@ de jogo e identificar possíveis problemas.
 ### Evidências
 [Prints dos Testes de Usabilidade](codigoC/revia/docs/teste/)
 
-## Demonstração
+## Demonstrações
 
 🎥 [Assistir a demonstração do Rev.IA 3.0](https://youtu.be/ROkdYKEQ5TY)
+🎥 [Assistir a demonstração do Rev.IA 3.0 MODO TERMINAL](https://youtu.be/ROkdYKEQ5TY](https://youtu.be/OLErGKNymzc?si=1qasGu0DZ-hU2AvA))
 
 ## SPRINT 3 E BACKLOG
 
